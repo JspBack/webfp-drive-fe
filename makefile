@@ -24,4 +24,3 @@ deploy-gke:
 	kubectl apply -f deploy/ -f deploy/gke/
 	kubectl -n webfp rollout restart deployment/webfp-fe
 	kubectl -n webfp rollout status deployment/webfp-fe --timeout=300s
-	kubectl -n webfp delete statefulset/webfp-fe --ignore-not-found

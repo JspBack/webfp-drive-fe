@@ -82,21 +82,21 @@ export function DriveGrid({
   const isEmpty = folders.length === 0 && files.length === 0;
   return (
     <div
-      className={`mt-6 rounded-3xl border p-5 transition sm:p-6 ${
+      className={`mt-6 rounded-3xl border p-5 shadow-sm transition sm:p-6 ${
         hover === 'grid'
-          ? 'border-blue-500 bg-blue-50/60'
-          : 'border-slate-200 bg-white'
+          ? 'border-indigo-400 bg-linear-to-b from-indigo-50/80 to-white ring-4 ring-indigo-500/10'
+          : 'border-slate-200/80 bg-white/90'
       }`}
       {...gridZone}
     >
       {loading ? (
-        <div className="grid min-h-52 place-items-center text-slate-400">
+        <div className="grid min-h-52 place-items-center text-indigo-500">
           <Spinner className="size-7" />
         </div>
       ) : isEmpty ? (
         <div className="grid min-h-52 place-items-center px-4 text-center">
           <div>
-            <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-slate-100 text-slate-500">
+            <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-indigo-50 text-indigo-500">
               <FolderIcon className="size-6" />
             </span>
             <p className="mt-4 text-sm font-semibold text-slate-900">
@@ -115,17 +115,17 @@ export function DriveGrid({
             const highlighted = hover === folder.id;
             return (
               <div
-                className={`group relative rounded-2xl border p-4 transition ${
+                className={`group relative rounded-2xl border p-4 transition duration-200 ${
                   highlighted
-                    ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-500/40'
-                    : 'border-slate-200 bg-white hover:border-slate-300 hover:shadow-sm'
+                    ? 'border-indigo-400 bg-linear-to-b from-indigo-50 to-white ring-2 ring-indigo-500/30'
+                    : 'border-slate-200/80 bg-white hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md hover:shadow-indigo-900/5'
                 }`}
                 key={folder.id}
                 {...root}
                 {...zone}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="grid size-11 place-items-center rounded-xl bg-blue-50 text-blue-700">
+                  <span className="grid size-11 place-items-center rounded-xl bg-linear-to-br from-indigo-50 to-sky-50 text-indigo-600">
                     <FolderIcon className="size-5.5" />
                   </span>
                   <div className="flex items-center gap-2">
@@ -159,7 +159,7 @@ export function DriveGrid({
                   </div>
                 </div>
                 <Link
-                  className="mt-3 block rounded-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/20"
+                  className="mt-3 block rounded-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/20"
                   to={`/f/${folder.id}`}
                 >
                   <p className="truncate text-sm font-semibold text-slate-900">
@@ -175,7 +175,7 @@ export function DriveGrid({
 
           {files.map((file) => (
             <div
-              className="group relative rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-slate-300 hover:shadow-sm"
+              className="group relative rounded-2xl border border-slate-200/80 bg-white p-4 transition duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md hover:shadow-indigo-900/5"
               key={file.id}
               {...fileTileProps(file)}
             >
@@ -216,7 +216,7 @@ export function DriveGrid({
                 </div>
               </div>
               <button
-                className="mt-3 block w-full rounded-lg text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/20"
+                className="mt-3 block w-full rounded-lg text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/20"
                 onClick={() =>
                   void downloadFile(file).catch((cause: unknown) =>
                     setError(messageOf(cause, 'Download failed.')),

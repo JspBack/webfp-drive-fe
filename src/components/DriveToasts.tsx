@@ -49,7 +49,7 @@ function ToastCard({
         <div className="mt-3 flex items-center gap-3">
           <progress
             aria-label={title}
-            className="h-2 min-w-0 flex-1 accent-blue-700"
+            className="h-2 min-w-0 flex-1 accent-indigo-700"
             max={toast.total}
             value={toast.completed}
           />

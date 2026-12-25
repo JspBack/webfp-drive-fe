@@ -36,7 +36,7 @@ export function DriveStorageUsage({
       {usage.limit_bytes > 0 && (
         <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-200">
           <div
-            className={`h-full rounded-full transition-all ${storageFull ? 'bg-red-500' : 'bg-blue-600'}`}
+            className={`h-full rounded-full transition-all ${storageFull ? 'bg-red-500' : 'bg-indigo-600'}`}
             style={{ width: `${usagePercent}%` }}
           />
         </div>

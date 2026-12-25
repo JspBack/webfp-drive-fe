@@ -111,7 +111,7 @@ function DriveScreen() {
       <input
         aria-label={`Select ${kind} ${name}`}
         checked={selection.has(key)}
-        className="size-5 shrink-0 accent-blue-700"
+        className="size-5 shrink-0 accent-indigo-700"
         onChange={(event) => {
           const checked = event.currentTarget.checked;
           setSelection((previous) => {
@@ -131,7 +131,7 @@ function DriveScreen() {
     usage.limit_bytes > 0 &&
     usage.used_bytes >= usage.limit_bytes;
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
+    <main className="min-h-screen bg-[radial-gradient(ellipse_at_top_left,rgba(99,102,241,0.10),transparent_42%),radial-gradient(ellipse_at_top_right,rgba(56,189,248,0.09),transparent_38%)] bg-slate-50 text-slate-900">
       <DriveHeader email={user?.email} signOut={signOut} />
 
       <section className="mx-auto max-w-7xl px-5 pb-16 pt-8 sm:px-8">
@@ -149,7 +149,7 @@ function DriveScreen() {
           onUpload={() => inputRef.current?.click()}
         />
 
-        <h1 className="mt-6 text-2xl font-semibold tracking-[-0.03em] text-slate-950 sm:text-3xl">
+        <h1 className="mt-6 text-2xl font-semibold tracking-[-0.035em] text-slate-950 sm:text-3xl">
           {currentName}
         </h1>
 
@@ -157,7 +157,7 @@ function DriveScreen() {
 
         {error && (
           <div
-            className="mt-4 flex items-start justify-between gap-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-5 text-red-700"
+            className="mt-4 flex items-start justify-between gap-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-5 text-red-700 shadow-sm"
             role="alert"
           >
             <p>{error}</p>
@@ -188,7 +188,7 @@ function DriveScreen() {
             <label className="inline-flex items-center gap-2 text-sm text-slate-600">
               <input
                 checked={selectedItems.length === items.length}
-                className="size-5 accent-blue-700"
+                className="size-5 accent-indigo-700"
                 onChange={(event) =>
                   setSelection(
                     new Set(

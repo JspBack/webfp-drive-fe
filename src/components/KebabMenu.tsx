@@ -41,7 +41,7 @@ export function KebabMenu({
         aria-label={label}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="grid size-8 place-items-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/20"
+        className="grid size-8 place-items-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/20"
         onClick={(event) => {
           event.stopPropagation();
           setOpen((value) => !value);

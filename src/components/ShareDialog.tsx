@@ -78,7 +78,7 @@ export function ShareDialog({
         description={`The ZIP snapshot of “${target.name}” is being prepared. We’ll email you the link when it’s ready. The expiry period starts after the email is sent.`}
         footer={
           <button
-            className="rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white"
+            className="rounded-xl bg-indigo-700 px-4 py-2 text-sm font-semibold text-white"
             onClick={openShares}
             type="button"
           >
@@ -118,7 +118,7 @@ export function ShareDialog({
             value={share.url}
           />
           <button
-            className="inline-flex h-11 items-center gap-2 rounded-xl bg-blue-700 px-4 text-sm font-semibold text-white transition hover:bg-blue-800"
+            className="inline-flex h-11 items-center gap-2 rounded-xl bg-indigo-700 px-4 text-sm font-semibold text-white transition hover:bg-indigo-800"
             onClick={() => void copyLink()}
             type="button"
           >
@@ -165,7 +165,7 @@ export function ShareDialog({
             Link expires
           </label>
           <select
-            className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+            className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
             id="share-expiry"
             onChange={(event) => setExpiry(event.target.value)}
             value={expiry}
@@ -186,7 +186,7 @@ export function ShareDialog({
             <span className="font-normal text-slate-400">(optional)</span>
           </label>
           <input
-            className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+            className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
             id="share-max"
             min="1"
             onChange={(event) => setMaxDownloads(event.target.value)}
@@ -204,7 +204,7 @@ export function ShareDialog({
             <span className="font-normal text-slate-400">(optional)</span>
           </label>
           <input
-            className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+            className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
             id="share-password"
             onChange={(event) => setPassword(event.target.value)}
             placeholder="Require a password to download"
@@ -229,7 +229,7 @@ export function ShareDialog({
             Cancel
           </button>
           <button
-            className="inline-flex h-11 items-center gap-2 rounded-xl bg-blue-700 px-4 text-sm font-semibold text-white transition hover:bg-blue-800 disabled:opacity-60"
+            className="inline-flex h-11 items-center gap-2 rounded-xl bg-indigo-700 px-4 text-sm font-semibold text-white transition hover:bg-indigo-800 disabled:opacity-60"
             disabled={busy}
             type="submit"
           >
