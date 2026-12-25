@@ -78,7 +78,7 @@ export function ShareDialog({
         description={`The ZIP snapshot of “${target.name}” is being prepared. We’ll email you the link when it’s ready. The expiry period starts after the email is sent.`}
         footer={
           <button
-            className="rounded-xl bg-indigo-700 px-4 py-2 text-sm font-semibold text-white"
+            className="ui-btn ui-btn-solid"
             onClick={openShares}
             type="button"
           >
@@ -94,51 +94,48 @@ export function ShareDialog({
   if (share) {
     return (
       <Modal onClose={onClose} title="Share link created">
-        <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
-          <div className="flex items-center gap-2 text-sm font-semibold text-emerald-800">
-            <LinkIcon className="size-4" />
+        <div className="mt-5 rounded-lg border-[1.5px] border-ink bg-paper p-4">
+          <div className="flex items-center gap-2 text-sm font-semibold text-ink">
+            <LinkIcon className="size-4 text-accent-dark" />
             Anyone with the link can download “{target.name}”
           </div>
-          <p className="mt-2 text-xs text-emerald-700">
+          <p className="mt-2 font-mono text-[11px] text-muted">
             Expires {new Date(share.expires_at).toLocaleString()}
           </p>
         </div>
-        <label
-          className="mt-4 block text-sm font-medium text-slate-700"
-          htmlFor="share-url"
-        >
+        <label className="ui-label mt-4" htmlFor="share-url">
           Link
         </label>
         <div className="mt-2 flex gap-2">
           <input
-            className="h-11 min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 outline-none"
+            className="h-11 min-w-0 flex-1 rounded-md border-[1.5px] border-line bg-card px-3 text-sm text-ink outline-none transition focus:border-ink"
             id="share-url"
             onFocus={(event) => event.currentTarget.select()}
             readOnly
             value={share.url}
           />
           <button
-            className="inline-flex h-11 items-center gap-2 rounded-xl bg-indigo-700 px-4 text-sm font-semibold text-white transition hover:bg-indigo-800"
+            className="ui-btn ui-btn-solid h-11 px-4"
             onClick={() => void copyLink()}
             type="button"
           >
-            {copied ? 'Copied' : <CopyIcon className="size-4" />}
+            {copied ? (
+              'Copied'
+            ) : (
+              <>
+                <CopyIcon className="size-4" />
+                Copy
+              </>
+            )}
           </button>
         </div>
         {error && (
-          <p
-            className="mt-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-5 text-red-700"
-            role="alert"
-          >
+          <p className="ui-alert mt-3" role="alert">
             {error}
           </p>
         )}
         <div className="mt-6 flex justify-end">
-          <button
-            className="inline-flex h-11 items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
-            onClick={onClose}
-            type="button"
-          >
+          <button className="ui-btn" onClick={onClose} type="button">
             Done
           </button>
         </div>
@@ -158,14 +155,11 @@ export function ShareDialog({
     >
       <form className="mt-5 space-y-4" onSubmit={(event) => void submit(event)}>
         <div>
-          <label
-            className="block text-sm font-medium text-slate-700"
-            htmlFor="share-expiry"
-          >
+          <label className="ui-label" htmlFor="share-expiry">
             Link expires
           </label>
           <select
-            className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+            className="ui-field mt-2"
             id="share-expiry"
             onChange={(event) => setExpiry(event.target.value)}
             value={expiry}
@@ -178,15 +172,14 @@ export function ShareDialog({
           </select>
         </div>
         <div>
-          <label
-            className="block text-sm font-medium text-slate-700"
-            htmlFor="share-max"
-          >
+          <label className="ui-label" htmlFor="share-max">
             Maximum downloads{' '}
-            <span className="font-normal text-slate-400">(optional)</span>
+            <span className="font-normal normal-case tracking-normal">
+              (optional)
+            </span>
           </label>
           <input
-            className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+            className="ui-field mt-2"
             id="share-max"
             min="1"
             onChange={(event) => setMaxDownloads(event.target.value)}
@@ -196,15 +189,14 @@ export function ShareDialog({
           />
         </div>
         <div>
-          <label
-            className="block text-sm font-medium text-slate-700"
-            htmlFor="share-password"
-          >
+          <label className="ui-label" htmlFor="share-password">
             Password{' '}
-            <span className="font-normal text-slate-400">(optional)</span>
+            <span className="font-normal normal-case tracking-normal">
+              (optional)
+            </span>
           </label>
           <input
-            className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+            className="ui-field mt-2"
             id="share-password"
             onChange={(event) => setPassword(event.target.value)}
             placeholder="Require a password to download"
@@ -213,26 +205,15 @@ export function ShareDialog({
           />
         </div>
         {error && (
-          <p
-            className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-5 text-red-700"
-            role="alert"
-          >
+          <p className="ui-alert" role="alert">
             {error}
           </p>
         )}
-        <div className="flex justify-end gap-3 pt-1">
-          <button
-            className="inline-flex h-11 items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
-            onClick={onClose}
-            type="button"
-          >
+        <div className="flex justify-end gap-2.5 pt-1">
+          <button className="ui-btn" onClick={onClose} type="button">
             Cancel
           </button>
-          <button
-            className="inline-flex h-11 items-center gap-2 rounded-xl bg-indigo-700 px-4 text-sm font-semibold text-white transition hover:bg-indigo-800 disabled:opacity-60"
-            disabled={busy}
-            type="submit"
-          >
+          <button className="ui-btn ui-btn-solid" disabled={busy} type="submit">
             {busy ? <Spinner /> : <ShareIcon className="size-4" />}
             Create link
           </button>

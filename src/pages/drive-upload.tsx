@@ -32,10 +32,10 @@ export function DriveUpload({
   return (
     <>
       <button
-        className={`mt-5 w-full rounded-3xl border-2 border-dashed p-7 text-center transition sm:p-9 ${
+        className={`mt-6 flex w-full flex-wrap items-center justify-between gap-4 rounded-lg border-[1.5px] border-dashed px-5 py-4 text-left transition ${
           hover === 'upload'
-            ? 'border-indigo-500 bg-indigo-50'
-            : 'border-slate-300 bg-white hover:border-indigo-400 hover:bg-indigo-50/40'
+            ? 'border-ink bg-card shadow-[4px_4px_0_#e04a2a]'
+            : 'border-[#b9b19e] hover:border-ink hover:bg-card'
         }`}
         aria-disabled={storageFull || uploading > 0}
         onClick={() => {
@@ -44,26 +44,33 @@ export function DriveUpload({
         type="button"
         {...uploadZone}
       >
-        <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-indigo-50 text-indigo-700">
-          <UploadIcon className="size-6" />
-        </span>
-        <span className="mt-4 block text-sm font-semibold text-slate-900">
-          Drag and drop files here
-        </span>
-        {storageFull ? (
-          <span className="mt-1 block text-sm font-medium text-red-600">
-            Storage is full — delete files to upload more.
+        <span className="flex items-center gap-3.5">
+          <span className="grid size-9 shrink-0 place-items-center rounded border-[1.5px] border-ink bg-card text-ink">
+            <UploadIcon className="size-4.5" />
           </span>
-        ) : (
-          <span className="mt-1 block text-sm text-slate-500">
-            or{' '}
-            <span className="font-semibold text-indigo-700">
-              browse your device
+          <span>
+            <span className="block text-sm font-semibold text-ink">
+              Drag and drop files here
             </span>
-            {' — uploads go into '}
-            <span className="font-semibold text-slate-700">{currentName}</span>
+            {storageFull ? (
+              <span className="mt-0.5 block text-sm font-medium text-[#8e2a1d]">
+                Storage is full — delete files to upload more.
+              </span>
+            ) : (
+              <span className="mt-0.5 block text-[13px] text-muted">
+                or{' '}
+                <span className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-2">
+                  browse your device
+                </span>
+                {' — uploads go into '}
+                <span className="font-semibold text-ink">{currentName}</span>
+              </span>
+            )}
           </span>
-        )}
+        </span>
+        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
+          {storageFull ? 'Full' : 'Drop / Browse'}
+        </span>
       </button>
 
       <input

@@ -23,14 +23,14 @@ export function FolderImportDialog({
       footer={
         <div className="flex flex-wrap gap-2">
           <button
-            className="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold"
+            className="ui-btn"
             onClick={() => picker.current?.click()}
             type="button"
           >
             Add folder
           </button>
           <button
-            className="rounded-xl bg-indigo-700 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
+            className="ui-btn ui-btn-solid"
             disabled={files.length === 0}
             onClick={start}
             type="button"
@@ -57,11 +57,11 @@ export function FolderImportDialog({
       />
       {folders.length > 0 && (
         <>
-          <p className="mt-4 text-sm font-semibold">
+          <p className="mt-4 text-sm font-semibold text-ink">
             {folders.length} {folders.length === 1 ? 'folder' : 'folders'},{' '}
             {files.length.toLocaleString()} files
           </p>
-          <ul className="mt-2 max-h-40 overflow-y-auto text-sm text-slate-600">
+          <ul className="mt-2 max-h-40 overflow-y-auto font-mono text-xs text-muted">
             {folders.map((folder) => (
               <li key={folder}>{folder}</li>
             ))}

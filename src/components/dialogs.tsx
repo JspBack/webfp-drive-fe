@@ -33,29 +33,23 @@ export function Modal({
       }}
       role="presentation"
     >
-      <div className="absolute inset-0 bg-slate-950/45 backdrop-blur-sm" />
-      <div
-        aria-labelledby="modal-title"
-        className="relative w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl shadow-slate-900/20"
-        role="dialog"
-      >
+      <div className="absolute inset-0 bg-ink/40" />
+      <div aria-labelledby="modal-title" className="ui-modal" role="dialog">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2
-              className="text-lg font-semibold tracking-tight text-slate-950"
+              className="font-serif text-2xl font-medium leading-tight tracking-[-0.02em] text-ink"
               id="modal-title"
             >
               {title}
             </h2>
             {description && (
-              <p className="mt-1 text-sm leading-6 text-slate-500">
-                {description}
-              </p>
+              <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
             )}
           </div>
           <button
             aria-label="Close"
-            className="-mr-1.5 -mt-1.5 grid size-9 place-items-center rounded-xl text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+            className="-mr-1.5 -mt-1.5 grid size-9 shrink-0 place-items-center rounded-md text-muted transition hover:bg-paper hover:text-ink"
             onClick={onClose}
             type="button"
           >
@@ -63,7 +57,9 @@ export function Modal({
           </button>
         </div>
         {children}
-        {footer && <div className="mt-6 flex justify-end gap-3">{footer}</div>}
+        {footer && (
+          <div className="mt-6 flex justify-end gap-2.5">{footer}</div>
+        )}
       </div>
     </div>
   );
@@ -105,7 +101,7 @@ export function ConfirmDialog({
       footer={
         <>
           <button
-            className="inline-flex h-11 items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+            className="ui-btn"
             disabled={busy}
             onClick={onClose}
             type="button"
@@ -113,7 +109,7 @@ export function ConfirmDialog({
             Cancel
           </button>
           <button
-            className="inline-flex h-11 items-center gap-2 rounded-xl bg-red-600 px-4 text-sm font-semibold text-white transition hover:bg-red-700 disabled:opacity-60"
+            className="ui-btn ui-btn-accent"
             disabled={busy}
             onClick={() => void confirm()}
             type="button"
@@ -127,10 +123,7 @@ export function ConfirmDialog({
       title={title}
     >
       {error && (
-        <p
-          className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-5 text-red-700"
-          role="alert"
-        >
+        <p className="ui-alert mt-4" role="alert">
           {error}
         </p>
       )}
@@ -179,15 +172,11 @@ export function NewFolderDialog({
     <Modal
       footer={
         <>
-          <button
-            className="inline-flex h-11 items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
-            onClick={onClose}
-            type="button"
-          >
+          <button className="ui-btn" onClick={onClose} type="button">
             Cancel
           </button>
           <button
-            className="inline-flex h-11 items-center gap-2 rounded-xl bg-indigo-700 px-4 text-sm font-semibold text-white transition hover:bg-indigo-800 disabled:opacity-60"
+            className="ui-btn ui-btn-solid"
             disabled={busy}
             form="new-folder-form"
             type="submit"
@@ -205,25 +194,19 @@ export function NewFolderDialog({
         id="new-folder-form"
         onSubmit={(event) => void submit(event)}
       >
-        <label
-          className="block text-sm font-medium text-slate-700"
-          htmlFor="folder-name"
-        >
+        <label className="ui-label" htmlFor="folder-name">
           Folder name
         </label>
         <input
           autoFocus
-          className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+          className="ui-field mt-2"
           id="folder-name"
           onChange={(event) => setName(event.target.value)}
           placeholder="Design assets"
           value={name}
         />
         {error && (
-          <p
-            className="mt-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-5 text-red-700"
-            role="alert"
-          >
+          <p className="ui-alert mt-3" role="alert">
             {error}
           </p>
         )}

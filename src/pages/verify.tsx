@@ -50,57 +50,38 @@ export function Verify() {
   }
 
   return (
-    <main className="flex min-h-screen flex-col bg-white px-6 py-7 text-slate-900 sm:px-10">
-      <div className="flex items-center justify-between">
-        <Link className="inline-flex w-fit items-center gap-3" to="/">
-          <span className="grid size-10 place-items-center rounded-xl bg-indigo-700 text-white shadow-lg shadow-indigo-950/15">
-            <svg
-              aria-hidden="true"
-              className="size-5"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
-              <path
-                d="m8.5 3.75-6 10.5 3.75 6.5h12l3.25-5.75-6.5-11.25h-6.5Z"
-                stroke="currentColor"
-                strokeLinejoin="round"
-                strokeWidth="1.8"
-              />
-              <path
-                d="m2.5 14.25 12.5-.5m-6.5-10 6.5 11.25"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeWidth="1.7"
-              />
-            </svg>
+    <main className="flex min-h-screen flex-col bg-paper px-6 py-7 text-ink sm:px-10">
+      <div className="flex items-center justify-between gap-4">
+        <Link className="inline-flex w-fit items-center gap-2.5" to="/">
+          <span className="grid size-[30px] place-items-center rounded bg-ink font-mono text-[13px] font-bold text-paper">
+            W
           </span>
-          <span className="text-base font-semibold tracking-tight text-slate-900">
+          <span className="text-[15px] font-semibold tracking-[-0.02em] text-ink">
             WebFP Drive
           </span>
         </Link>
         <Link
-          className="text-sm font-medium text-slate-500 transition hover:text-slate-900"
+          className="font-mono text-xs text-muted transition hover:text-ink"
           to="/auth/sign-in"
         >
           Back to sign in
         </Link>
       </div>
 
-      <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-12">
-        <div className="mb-9">
-          <p className="mb-3 text-sm font-semibold tracking-wide text-indigo-700">
-            VERIFY YOUR EMAIL
+      <div className="mx-auto flex w-full max-w-[440px] flex-1 flex-col justify-center py-12">
+        <div className="mb-8">
+          <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
+            Verify your email
           </p>
-          <h1 className="text-3xl font-semibold tracking-[-0.04em] text-slate-950 sm:text-4xl">
+          <h1 className="font-serif text-4xl font-medium leading-[1.02] tracking-[-0.03em] text-ink">
             Check your inbox
           </h1>
-          <p className="mt-3 text-sm leading-6 text-slate-500">
+          <p className="mt-3 text-sm leading-6 text-muted">
             {email ? (
               <>
                 We sent an email to{' '}
-                <span className="font-medium text-slate-900">{email}</span>.
-                Enter the six-digit code from that email to finish creating your
-                account.
+                <span className="font-medium text-ink">{email}</span>. Enter the
+                six-digit code from that email to finish creating your account.
                 {typeof state.expiresInMinutes === 'number' &&
                   ` The code expires in ${state.expiresInMinutes} minutes.`}
               </>
@@ -111,9 +92,12 @@ export function Verify() {
         </div>
 
         {!email ? (
-          <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-5 text-amber-800">
+          <p className="ui-note bg-card">
             We could not find an email to verify.{' '}
-            <Link className="font-semibold underline" to="/auth/sign-up">
+            <Link
+              className="font-semibold underline decoration-accent decoration-2 underline-offset-2"
+              to="/auth/sign-up"
+            >
               Sign up again
             </Link>{' '}
             to get a new code.
@@ -121,13 +105,11 @@ export function Verify() {
         ) : (
           <>
             <form className="space-y-5" onSubmit={submit}>
-              <label className="block">
-                <span className="mb-2 block text-sm font-medium text-slate-700">
-                  Verification code
-                </span>
+              <label>
+                <span className="ui-label">Verification code</span>
                 <input
                   autoComplete="one-time-code"
-                  className="h-12 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-center font-mono text-lg font-semibold tracking-[0.4em] text-slate-900 outline-none transition placeholder:font-sans placeholder:text-base placeholder:font-normal placeholder:tracking-normal placeholder:text-slate-400 hover:border-slate-300 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+                  className="h-14 w-full rounded-md border-[1.5px] border-line bg-card px-3 text-center font-mono text-xl font-semibold tracking-[0.4em] text-ink outline-none transition placeholder:font-sans placeholder:text-[15px] placeholder:font-normal placeholder:tracking-normal placeholder:text-[#a39c8d] hover:border-[#b5ad9b] focus:border-ink focus:shadow-[3px_3px_0_#e04a2a]"
                   inputMode="numeric"
                   maxLength={6}
                   onChange={(event) =>
@@ -139,21 +121,14 @@ export function Verify() {
                   value={code}
                 />
               </label>
-              {notice && (
-                <p className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-sm leading-5 text-indigo-700">
-                  {notice}
-                </p>
-              )}
+              {notice && <p className="ui-note bg-card">{notice}</p>}
               {error && (
-                <p
-                  className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-5 text-red-700"
-                  role="alert"
-                >
+                <p className="ui-alert" role="alert">
                   {error}
                 </p>
               )}
               <button
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-indigo-700 px-4 text-sm font-semibold text-white shadow-lg shadow-indigo-900/15 transition hover:bg-indigo-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 disabled:cursor-wait disabled:opacity-60"
+                className="ui-btn ui-btn-solid h-12 w-full"
                 disabled={busy || code.length !== 6}
                 type="submit"
               >
@@ -161,9 +136,9 @@ export function Verify() {
               </button>
             </form>
 
-            <div className="mt-6 flex items-center justify-between text-sm">
+            <div className="mt-6 flex items-center justify-between gap-4 text-sm">
               <button
-                className="font-semibold text-indigo-700 transition hover:text-indigo-900 disabled:opacity-60"
+                className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 transition hover:text-accent-dark disabled:opacity-60"
                 disabled={resending}
                 onClick={resend}
                 type="button"
@@ -171,7 +146,7 @@ export function Verify() {
                 {resending ? 'Sending…' : 'Resend code'}
               </button>
               <Link
-                className="text-slate-500 transition hover:text-slate-900"
+                className="text-muted transition hover:text-ink"
                 to="/auth/sign-up"
               >
                 Use a different email
@@ -180,10 +155,6 @@ export function Verify() {
           </>
         )}
       </div>
-
-      <footer className="text-center text-xs text-slate-400">
-        Your files stay yours. Always.
-      </footer>
     </main>
   );
 }

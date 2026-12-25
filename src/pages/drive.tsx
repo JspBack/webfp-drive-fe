@@ -111,7 +111,7 @@ function DriveScreen() {
       <input
         aria-label={`Select ${kind} ${name}`}
         checked={selection.has(key)}
-        className="size-5 shrink-0 accent-indigo-700"
+        className="size-4 shrink-0 accent-accent"
         onChange={(event) => {
           const checked = event.currentTarget.checked;
           setSelection((previous) => {
@@ -130,11 +130,12 @@ function DriveScreen() {
     usage !== null &&
     usage.limit_bytes > 0 &&
     usage.used_bytes >= usage.limit_bytes;
+
   return (
-    <main className="min-h-screen bg-[radial-gradient(ellipse_at_top_left,rgba(99,102,241,0.10),transparent_42%),radial-gradient(ellipse_at_top_right,rgba(56,189,248,0.09),transparent_38%)] bg-slate-50 text-slate-900">
+    <main className="min-h-screen bg-paper text-ink">
       <DriveHeader email={user?.email} signOut={signOut} />
 
-      <section className="mx-auto max-w-7xl px-5 pb-16 pt-8 sm:px-8">
+      <section className="mx-auto max-w-[1080px] px-7 pb-20 pt-8">
         <DriveToolbar
           chain={chain}
           currentName={currentName}
@@ -149,7 +150,7 @@ function DriveScreen() {
           onUpload={() => inputRef.current?.click()}
         />
 
-        <h1 className="mt-6 text-2xl font-semibold tracking-[-0.035em] text-slate-950 sm:text-3xl">
+        <h1 className="mt-5 font-serif text-[clamp(38px,5vw,56px)] font-medium leading-none tracking-[-0.035em] text-ink">
           {currentName}
         </h1>
 
@@ -157,13 +158,12 @@ function DriveScreen() {
 
         {error && (
           <div
-            className="mt-4 flex items-start justify-between gap-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-5 text-red-700 shadow-sm"
+            className="ui-alert mt-4 flex items-start justify-between gap-4"
             role="alert"
           >
             <p>{error}</p>
             <button
-              aria-label="Dismiss error"
-              className="font-semibold text-red-400 transition hover:text-red-700"
+              className="shrink-0 text-xs font-semibold underline underline-offset-2 transition hover:text-ink"
               onClick={() => setError('')}
               type="button"
             >
@@ -185,10 +185,10 @@ function DriveScreen() {
 
         {!loading && items.length > 0 && (
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <label className="inline-flex items-center gap-2 text-sm text-slate-600">
+            <label className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
               <input
                 checked={selectedItems.length === items.length}
-                className="size-5 accent-indigo-700"
+                className="size-4 accent-accent"
                 onChange={(event) =>
                   setSelection(
                     new Set(
@@ -204,11 +204,11 @@ function DriveScreen() {
             </label>
             {selectedItems.length > 0 && (
               <button
-                className="inline-flex items-center gap-2 rounded-xl bg-red-50 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-100"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md border-[1.5px] border-[#c0392b] bg-card px-3 text-xs font-semibold text-[#8e2a1d] transition hover:bg-[#fbe9e4]"
                 onClick={() => setBulkDeleteOpen(true)}
                 type="button"
               >
-                <TrashIcon className="size-4" />
+                <TrashIcon className="size-3.5" />
                 Delete selected ({selectedItems.length})
               </button>
             )}
