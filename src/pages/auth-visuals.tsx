@@ -5,11 +5,11 @@ export function AuthShowcase() {
     <aside className="relative hidden min-h-screen flex-col justify-between overflow-hidden bg-ink px-12 py-11 text-paper lg:flex xl:px-16">
       <Brand light />
 
-      <div className="relative z-10 max-w-xl">
-        <h1 className="max-w-[560px] font-serif text-[clamp(46px,6vw,84px)] font-medium leading-[0.98] tracking-[-0.03em]">
-          Files,
+      <div className="relative z-10 max-w-2xl">
+        <h1 className="max-w-[620px] font-serif text-[clamp(44px,5.8vw,80px)] font-medium leading-[0.98] tracking-[-0.03em]">
+          Yours to share.
           <br />
-          without the <em className="text-accent">fuss.</em>
+          Yours to <em className="text-accent">keep.</em>
         </h1>
         <p className="mt-6 max-w-[400px] text-base leading-[1.6] text-[#b9b3a5]">
           A quiet place for the work you want to keep, share, and find again.
