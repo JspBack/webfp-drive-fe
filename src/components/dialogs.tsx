@@ -187,7 +187,7 @@ export function NewFolderDialog({
             Cancel
           </button>
           <button
-            className="inline-flex h-11 items-center gap-2 rounded-xl bg-blue-700 px-4 text-sm font-semibold text-white transition hover:bg-blue-800 disabled:opacity-60"
+            className="inline-flex h-11 items-center gap-2 rounded-xl bg-indigo-700 px-4 text-sm font-semibold text-white transition hover:bg-indigo-800 disabled:opacity-60"
             disabled={busy}
             form="new-folder-form"
             type="submit"
@@ -213,7 +213,7 @@ export function NewFolderDialog({
         </label>
         <input
           autoFocus
-          className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+          className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
           id="folder-name"
           onChange={(event) => setName(event.target.value)}
           placeholder="Design assets"

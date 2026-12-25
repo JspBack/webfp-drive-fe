@@ -2,16 +2,23 @@ import { Link } from 'react-router-dom';
 
 export function AuthShowcase() {
   return (
-    <aside className="relative hidden min-h-screen overflow-hidden bg-slate-950 px-12 py-10 text-white lg:flex lg:flex-col xl:px-20">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_18%_12%,rgba(59,130,246,0.35),transparent_38%),radial-gradient(ellipse_at_85%_80%,rgba(14,165,233,0.2),transparent_34%)]" />
-      <div className="absolute inset-0 opacity-14 bg-[linear-gradient(rgba(255,255,255,.18)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.18)_1px,transparent_1px)] bg-size-[64px_64px] mask-[linear-gradient(to_bottom,black,transparent_78%)]" />
+    <aside className="relative hidden min-h-screen overflow-hidden bg-[#080d21] px-12 py-10 text-white lg:flex lg:flex-col xl:px-16">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_14%_10%,rgba(99,102,241,0.45),transparent_40%),radial-gradient(ellipse_at_88%_12%,rgba(56,189,248,0.22),transparent_34%),radial-gradient(ellipse_at_82%_92%,rgba(139,92,246,0.30),transparent_44%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.07)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.07)_1px,transparent_1px)] bg-size-[56px_56px] opacity-60 mask-[linear-gradient(to_bottom,black,transparent_82%)]" />
+      <div className="absolute -left-24 top-1/3 size-72 rounded-full bg-indigo-500/20 blur-3xl" />
       <div className="relative flex h-full flex-col">
-        <Brand light />
-        <div className="my-auto max-w-xl py-20">
-          <h2 className="max-w-lg text-5xl font-semibold leading-[1.08] tracking-[-0.045em] xl:text-6xl">
+        <div className="flex items-center justify-between gap-4">
+          <Brand light />
+          <span className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-indigo-100/80">
+            Secure workspace
+          </span>
+        </div>
+
+        <div className="my-auto max-w-xl py-14">
+          <h2 className="max-w-lg text-5xl font-semibold leading-[1.06] tracking-[-0.05em] xl:text-6xl">
             Your files.
             <br />
-            <span className="bg-linear-to-r from-blue-300 to-cyan-200 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-indigo-300 via-sky-200 to-cyan-200 bg-clip-text text-transparent">
               Finally in order.
             </span>
           </h2>
@@ -20,10 +27,25 @@ export function AuthShowcase() {
             close.
           </p>
 
-          <div className="mt-12 rounded-2xl border border-white/10 bg-white/[0.07] p-5 shadow-2xl shadow-black/20 backdrop-blur-sm">
+          <div className="mt-7 flex flex-wrap gap-2">
+            {[
+              'Expiring share links',
+              'Password protection',
+              'Folder ZIP exports',
+            ].map((feature) => (
+              <span
+                className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-indigo-100/90 backdrop-blur-sm"
+                key={feature}
+              >
+                {feature}
+              </span>
+            ))}
+          </div>
+
+          <div className="mt-10 rounded-2xl border border-white/10 bg-white/[0.07] p-5 shadow-2xl shadow-black/30 backdrop-blur-sm">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-3">
-                <div className="grid size-10 place-items-center rounded-xl bg-blue-400/15 text-blue-200">
+                <div className="grid size-10 place-items-center rounded-xl bg-indigo-400/15 text-indigo-200">
                   <FolderIcon />
                 </div>
                 <div>
@@ -42,7 +64,7 @@ export function AuthShowcase() {
             <div className="mt-4 grid grid-cols-3 gap-3">
               <FileTile
                 label="Design.fig"
-                color="bg-violet-400/15 text-violet-200"
+                color="bg-indigo-400/15 text-indigo-200"
               />
               <FileTile
                 label="Roadmap.pdf"
@@ -53,8 +75,21 @@ export function AuthShowcase() {
                 color="bg-amber-400/15 text-amber-200"
               />
             </div>
+            <div className="mt-5">
+              <div className="flex items-center justify-between text-[11px] font-medium text-slate-400">
+                <span>Drive storage</span>
+                <span>22% used</span>
+              </div>
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
+                <div className="h-full w-[22%] rounded-full bg-linear-to-r from-indigo-400 to-sky-300" />
+              </div>
+            </div>
           </div>
         </div>
+
+        <p className="text-xs text-slate-500">
+          Private by default. Shared on your terms.
+        </p>
       </div>
     </aside>
   );
@@ -64,7 +99,9 @@ export function Brand({ light = false }: { light?: boolean }) {
   return (
     <Link className="inline-flex w-fit items-center gap-3" to="/">
       <span
-        className={`grid size-10 place-items-center rounded-xl ${light ? 'bg-blue-500 text-white' : 'bg-blue-700 text-white'} shadow-lg shadow-blue-950/15`}
+        className={`grid size-10 place-items-center rounded-xl bg-linear-to-br from-indigo-600 to-violet-600 text-white shadow-lg ${
+          light ? 'shadow-indigo-950/40' : 'shadow-indigo-600/20'
+        }`}
       >
         <DriveIcon />
       </span>
@@ -79,7 +116,7 @@ export function Brand({ light = false }: { light?: boolean }) {
 
 function FileTile({ label, color }: { label: string; color: string }) {
   return (
-    <div className="rounded-xl border border-white/10 bg-black/10 p-3">
+    <div className="rounded-xl border border-white/10 bg-black/15 p-3">
       <div
         className={`mb-3 grid size-9 place-items-center rounded-lg ${color}`}
       >
@@ -150,7 +187,7 @@ function FolderIcon() {
   return (
     <svg aria-hidden="true" className="size-5" fill="none" viewBox="0 0 24 24">
       <path
-        d="M3.5 7.75a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-10.5Z"
+        d="M3.5 7.75a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.75Z"
         stroke="currentColor"
         strokeLinejoin="round"
         strokeWidth="1.7"

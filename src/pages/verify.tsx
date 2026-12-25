@@ -53,7 +53,7 @@ export function Verify() {
     <main className="flex min-h-screen flex-col bg-white px-6 py-7 text-slate-900 sm:px-10">
       <div className="flex items-center justify-between">
         <Link className="inline-flex w-fit items-center gap-3" to="/">
-          <span className="grid size-10 place-items-center rounded-xl bg-blue-700 text-white shadow-lg shadow-blue-950/15">
+          <span className="grid size-10 place-items-center rounded-xl bg-indigo-700 text-white shadow-lg shadow-indigo-950/15">
             <svg
               aria-hidden="true"
               className="size-5"
@@ -88,7 +88,7 @@ export function Verify() {
 
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-12">
         <div className="mb-9">
-          <p className="mb-3 text-sm font-semibold tracking-wide text-blue-700">
+          <p className="mb-3 text-sm font-semibold tracking-wide text-indigo-700">
             VERIFY YOUR EMAIL
           </p>
           <h1 className="text-3xl font-semibold tracking-[-0.04em] text-slate-950 sm:text-4xl">
@@ -127,7 +127,7 @@ export function Verify() {
                 </span>
                 <input
                   autoComplete="one-time-code"
-                  className="h-12 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-center font-mono text-lg font-semibold tracking-[0.4em] text-slate-900 outline-none transition placeholder:font-sans placeholder:text-base placeholder:font-normal placeholder:tracking-normal placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                  className="h-12 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-center font-mono text-lg font-semibold tracking-[0.4em] text-slate-900 outline-none transition placeholder:font-sans placeholder:text-base placeholder:font-normal placeholder:tracking-normal placeholder:text-slate-400 hover:border-slate-300 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
                   inputMode="numeric"
                   maxLength={6}
                   onChange={(event) =>
@@ -140,7 +140,7 @@ export function Verify() {
                 />
               </label>
               {notice && (
-                <p className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm leading-5 text-blue-700">
+                <p className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-sm leading-5 text-indigo-700">
                   {notice}
                 </p>
               )}
@@ -153,7 +153,7 @@ export function Verify() {
                 </p>
               )}
               <button
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 text-sm font-semibold text-white shadow-lg shadow-blue-900/15 transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-wait disabled:opacity-60"
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-indigo-700 px-4 text-sm font-semibold text-white shadow-lg shadow-indigo-900/15 transition hover:bg-indigo-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 disabled:cursor-wait disabled:opacity-60"
                 disabled={busy || code.length !== 6}
                 type="submit"
               >
@@ -163,7 +163,7 @@ export function Verify() {
 
             <div className="mt-6 flex items-center justify-between text-sm">
               <button
-                className="font-semibold text-blue-700 transition hover:text-blue-900 disabled:opacity-60"
+                className="font-semibold text-indigo-700 transition hover:text-indigo-900 disabled:opacity-60"
                 disabled={resending}
                 onClick={resend}
                 type="button"
